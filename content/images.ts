@@ -39,7 +39,6 @@ export const tjanstBilder = {
   gras: { pexels: 6728933, alt: "Gräsklippning av en gräsmatta" } as Photo,
   hack: { pexels: 24595769, alt: "Häckklippning med häcksax i en trädgård" } as Photo,
   plantering: { pexels: 7728625, alt: "Händer som fyller jord i ett odlingsbrätte" } as Photo,
-  skog: { pexels: 7790080, alt: "Sågning av ved i skogen" } as Photo,
 };
 
 // Galleriet ska fyllas med bilder från den egna trädgården.

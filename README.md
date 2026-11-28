@@ -1,6 +1,6 @@
 # Älvdalens Blommor & Trädgård – bjorklundstradgard.se
 
-Ensidig webbplats för Älvdalens Blommor & Trädgård (tidigare Björklunds Trädgård) i Älvdalen: egenodlade plantor och blommor, amplar och krukor som planteras och färdigställs, självplock kring midsommar samt trädgårds- och skogstjänster.
+Ensidig webbplats för Älvdalens Blommor & Trädgård (tidigare Björklunds Trädgård) i Älvdalen: egenodlade plantor och blommor, amplar och krukor som planteras efter önskemål, självplock under sommaren och hösten samt trädgårdstjänster.
 
 Byggd med Next.js 16 (App Router) och Tailwind CSS 4 som en statisk sajt. Publiceras på GitHub Pages via `.github/workflows/pages.yml`, som bygger och publicerar automatiskt vid varje push till `main`.
 
@@ -52,6 +52,5 @@ Väntar på kunden:
 
 - Rättning av alla texter (de är utkast)
 - Bekräfta att adressen Pellvägen 6 är där man hämtar plantor och lämnar in amplar
-- Vilka trädgårds- och skogstjänster som faktiskt erbjuds
 - När amplar kan lämnas in, och priser
 - Egna bilder till galleriet

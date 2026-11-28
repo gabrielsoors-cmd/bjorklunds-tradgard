@@ -61,8 +61,7 @@ export default function Startsida() {
         {/* Hero */}
         <section className="behallare grid grid-cols-1 items-center gap-10 pb-14 pt-10 sm:pt-14 lg:grid-cols-[1.05fr_1fr] lg:gap-16 lg:pb-20 lg:pt-16">
           <div className="animate-in">
-            <span className="bricka bg-gold-soft text-gold">{hero.bricka}</span>
-            <h1 className="mt-5 text-[2.5rem] sm:text-6xl lg:text-[3.5rem]">{hero.rubrik}</h1>
+            <h1 className="text-[2.5rem] sm:text-6xl lg:text-[3.5rem]">{hero.rubrik}</h1>
             <p className="ingress mt-6 max-w-xl">{hero.ingress}</p>
             <div className="mt-9 flex flex-col gap-3 sm:flex-row">
               <a href={mailto("Fråga till Älvdalens Blommor & Trädgård")} className="knapp">
@@ -174,7 +173,7 @@ export default function Startsida() {
                 {amplar.rubrik}
               </h2>
               <p className="mt-6 max-w-xl text-lg leading-relaxed">{amplar.ingress}</p>
-              <ol className="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-2">
+              <ol className="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-3 lg:grid-cols-1">
                 {amplar.steg.map((s, i) => (
                   <li key={s.titel} className="rounded-kort bg-paper p-5">
                     <span className="flex size-8 items-center justify-center rounded-full bg-gold-soft text-sm font-semibold text-gold">
@@ -185,8 +184,8 @@ export default function Startsida() {
                   </li>
                 ))}
               </ol>
-              <a href={mailto("Lämna in ampel")} className="knapp mt-8">
-                Boka inlämning av ampel
+              <a href={mailto("Amplar och krukor")} className="knapp mt-8">
+                Kontakta mig
               </a>
             </div>
           </div>
@@ -224,7 +223,7 @@ export default function Startsida() {
               </h2>
               <p className="max-w-md text-lg leading-relaxed">{tjanster.ingress}</p>
             </div>
-            <ul className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            <ul className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-3">
               {tjanster.lista.map((t) => (
                 <li key={t.titel} className="overflow-hidden rounded-kort bg-paper">
                   <div className="relative aspect-[4/3] w-full bg-meadow">
@@ -237,7 +236,7 @@ export default function Startsida() {
                 </li>
               ))}
             </ul>
-            <a href={mailto("Trädgårds- eller skogstjänst")} className="knapp mt-10">
+            <a href={mailto("Trädgårdstjänst")} className="knapp mt-10">
               Berätta vad du behöver hjälp med
             </a>
           </div>

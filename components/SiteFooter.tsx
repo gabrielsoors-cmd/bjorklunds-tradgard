@@ -6,7 +6,7 @@ const LANKAR = [
   ["Plantor och blommor", "/#plantor"],
   ["Amplar och krukor", "/#amplar"],
   ["Självplock", "/#sjalvplock"],
-  ["Trädgårds- och skogstjänster", "/#tjanster"],
+  ["Trädgårdstjänster", "/#tjanster"],
   ["Galleri", "/#galleri"],
 ];
 
