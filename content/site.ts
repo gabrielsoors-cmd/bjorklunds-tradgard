@@ -2,7 +2,7 @@
 
 export const site = {
   name: "Älvdalens Blommor & Trädgård",
-  url: "https://bjorklundstradgard.se",
+  url: "https://alvdalensblommor.se",
   email: "anders3449209@outlook.com",
   phone: "070-344 92 09",
   phoneTel: "+46703449209",

@@ -1,8 +1,8 @@
 import type { NextConfig } from "next";
 
-// Sajten publiceras som statiska filer på GitHub Pages.
-// BASE_PATH sätts av publiceringsflödet: "/bjorklunds-tradgard" så länge sajten ligger på
-// github.io-adressen, och tom när den egna domänen är kopplad.
+// Sajten publiceras som statiska filer på webbhotellet hos Inleed (alvdalensblommor.se).
+// BASE_PATH behövs bara om sajten någon gång ska ligga i en undermapp, t.ex. på en
+// github.io-adress. Normalt är den tom.
 const basePath = process.env.BASE_PATH ?? "";
 
 const nextConfig: NextConfig = {

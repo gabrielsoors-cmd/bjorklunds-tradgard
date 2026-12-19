@@ -1,14 +1,15 @@
-# Älvdalens Blommor & Trädgård – bjorklundstradgard.se
+# Älvdalens Blommor & Trädgård – alvdalensblommor.se
 
 Ensidig webbplats för Älvdalens Blommor & Trädgård (tidigare Björklunds Trädgård) i Älvdalen: egenodlade plantor och blommor, amplar och krukor som planteras efter önskemål, självplock under sommaren och hösten samt trädgårdstjänster.
 
-Byggd med Next.js 16 (App Router) och Tailwind CSS 4 som en statisk sajt. Publiceras på GitHub Pages via `.github/workflows/pages.yml`, som bygger och publicerar automatiskt vid varje push till `main`.
+Byggd med Next.js 16 (App Router) och Tailwind CSS 4 som en statisk sajt. Publiceras på webbhotellet hos Inleed via `.github/workflows/publicera.yml`, som bygger och laddar upp automatiskt vid varje push till `main`.
 
-## Publicering på GitHub Pages
+## Webbhotell och domän (Inleed)
 
-- Under Settings → Pages ska "Source" vara **GitHub Actions**.
-- Så länge ingen egen domän är kopplad ligger sajten på `https://gabrielsoors-cmd.github.io/bjorklunds-tradgard/`. Flödet sätter då sökvägsprefixet automatiskt (`BASE_PATH`).
-- Egen domän: lägg in `bjorklundstradgard.se` under Settings → Pages → Custom domain, och peka sedan domänen hos GoDaddy dit (A-poster för `@` till 185.199.108.153, 185.199.109.153, 185.199.110.153 och 185.199.111.153, CNAME för `www` till `gabrielsoors-cmd.github.io`). Bocka i "Enforce HTTPS" när det går. Kör sedan flödet igen så att prefixet försvinner.
+- Domänen `alvdalensblommor.se` och webbhotellet (Standard, DirectAdmin på `ns14.inleed.net`) ligger på kundens eget Inleed-konto. Kunden äger kontot; utvecklaren har gäståtkomst under bygget.
+- Uppladdningen sker med krypterad FTP (FTPS) som `deploy@alvdalensblommor.se`. Det FTP-kontot når bara `domains/alvdalensblommor.se/public_html`. Lösenordet ligger som hemligheten `FTP_PASSWORD` under Settings → Secrets and variables → Actions. Saknas den byggs sajten men inget laddas upp.
+- `public/.htaccess` skickar www och http vidare till `https://alvdalensblommor.se`, visar `404.html` för sidor som inte finns och stänger av mapplistning.
+- SSL är Let's Encrypt via DirectAdmin och förnyas automatiskt.
 
 ## Bilder
 

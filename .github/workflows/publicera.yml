@@ -1,0 +1,50 @@
+name: Publicera på Inleed
+
+# Bygger sajten och laddar upp de färdiga filerna till webbhotellet hos Inleed
+# (alvdalensblommor.se) via krypterad FTP. Körs vid varje push till main.
+#
+# FTP-kontot har bara åtkomst till sajtens public_html. Lösenordet ligger som
+# hemligheten FTP_PASSWORD under Settings → Secrets and variables → Actions.
+# Saknas hemligheten byggs sajten men inget laddas upp.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publicera
+  # Avbryt aldrig en pågående uppladdning, då kan sajten bli halvfärdig.
+  cancel-in-progress: false
+
+jobs:
+  publicera:
+    runs-on: ubuntu-latest
+    env:
+      FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+
+      - name: Ladda upp till Inleed
+        if: env.FTP_PASSWORD != ''
+        uses: SamKirkland/FTP-Deploy-Action@110f9186c050f71550953127052e77650219c287 # v4.4.0
+        with:
+          server: ns14.inleed.net
+          username: deploy@alvdalensblommor.se
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftps
+          local-dir: ./out/
+          server-dir: ./
+
+      - name: Påminnelse om FTP-lösenordet
+        if: env.FTP_PASSWORD == ''
+        run: echo "::warning::Hemligheten FTP_PASSWORD saknas, så inget laddades upp till Inleed."
