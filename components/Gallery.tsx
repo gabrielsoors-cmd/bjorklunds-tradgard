@@ -5,9 +5,10 @@ import { useEffect, useRef, useState } from "react";
 import type { Photo as PhotoType } from "@/content/images";
 import { Photo } from "./Photo";
 
-type Props = { photos: PhotoType[]; variant?: "grid" | "rad" };
+type Props = { photos: PhotoType[]; variant?: "grid" | "utvald" | "rad" };
 
-// Galleri. "grid" visar ett rutnät, "rad" en rad som scrollas i sidled.
+// Galleri. "grid" visar ett rutnät, "utvald" ett rutnät där första bilden är stor
+// (passar fem bilder), och "rad" en rad som scrollas i sidled.
 // Klick på en bild öppnar den stort, med bläddring.
 export function Gallery({ photos, variant = "grid" }: Props) {
   const dialogRef = useRef<HTMLDialogElement>(null);
@@ -24,18 +25,25 @@ export function Gallery({ photos, variant = "grid" }: Props) {
   };
   const step = (n: number) => setOpen((i) => (i + n + photos.length) % photos.length);
 
-  const lista =
-    variant === "grid"
-      ? "grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4"
-      : "-mx-5 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-2 [scrollbar-width:none] sm:-mx-8 sm:px-8";
-  const post = variant === "grid" ? "" : "w-[78%] shrink-0 snap-start sm:w-[44%] lg:w-[31%]";
-  const aspect = variant === "grid" ? "aspect-square" : "aspect-[4/5]";
+  const rutnat = variant !== "rad";
+  const lista = rutnat
+    ? "grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4"
+    : "-mx-5 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-2 [scrollbar-width:none] sm:-mx-8 sm:px-8";
+  const post = (i: number) =>
+    rutnat ? (variant === "utvald" && i === 0 ? "col-span-2 row-span-2" : "") : "w-[78%] shrink-0 snap-start sm:w-[44%] lg:w-[31%]";
+  const aspect = rutnat ? "aspect-square" : "aspect-[4/5]";
+  const sizes = (i: number) =>
+    !rutnat
+      ? "(min-width: 1024px) 31vw, 78vw"
+      : variant === "utvald" && i === 0
+        ? "(min-width: 1024px) 50vw, 100vw"
+        : "(min-width: 1024px) 25vw, 50vw";
 
   return (
     <>
       <ul className={lista}>
         {photos.map((photo, i) => (
-          <li key={i} className={post}>
+          <li key={i} className={post(i)}>
             <button
               type="button"
               onClick={() => show(i)}
@@ -44,7 +52,7 @@ export function Gallery({ photos, variant = "grid" }: Props) {
               <span className="sr-only">Visa bilden större: </span>
               <Photo
                 photo={photo}
-                sizes={variant === "grid" ? "(min-width: 1024px) 25vw, 50vw" : "(min-width: 1024px) 31vw, 78vw"}
+                sizes={sizes(i)}
                 className="transition-transform duration-700 ease-out group-hover:scale-[1.04]"
               />
             </button>

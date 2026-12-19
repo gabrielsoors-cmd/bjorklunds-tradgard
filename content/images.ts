@@ -1,55 +1,53 @@
-// Bilder. Tills Älvdalens Blommor & Trädgård har egna bilder används gratisbilder från Pexels
-// (fri licens, får användas kommersiellt utan krav på källhänvisning: https://www.pexels.com/license/).
+// Bilder från Anders egen trädgård och odling i Älvdalen.
 //
-// Byta till en egen bild: lägg filen i /public/bilder/ och ersätt posten med
-//   { src: "/bilder/filnamn.jpg", alt: "Beskrivning av bilden" }
+// Lägga till eller byta en bild:
+// 1. Lägg filen i /public/bilder/ med ett beskrivande filnamn på svenska, med bindestreck
+//    och utan å/ä/ö, t.ex. "rosa-pioner-tradgard-alvdalen.jpg". Filnamnet och alt-texten
+//    är det Google använder för att förstå bilden i bildsök.
+// 2. Lägg in den här som { src: "/bilder/filnamn.jpg", alt: "Vad bilden visar" }.
+// Bilderna skalas om till WebP i tre bredder vid varje bygge (scripts/bilder.mjs).
 
-export type Photo =
-  | { pexels: number; alt: string }
-  | { src: string; alt: string };
+export type Photo = {
+  src: string;
+  alt: string;
+  /** Vilken del av bilden som ska synas när den beskärs, t.ex. "50% 40%". */
+  position?: string;
+};
 
-// Bilderna hämtas och skalas om vid varje bygge (scripts/bilder.mjs) och läggs i
-// /public/bilder/genererade/, så besökarens webbläsare bara pratar med den egna domänen.
 export function photoUrl(photo: Photo) {
-  if ("src" in photo) return photo.src;
-  return `/bilder/genererade/pexels-${photo.pexels}`;
+  return photo.src;
 }
 
 export const heroBild: Photo = {
-  pexels: 16463047,
-  alt: "Blommande amplar som hänger i ett ljust växthus",
+  src: "/bilder/blomsterpyramid-tradgard-alvdalen.jpg",
+  alt: "Blomsterpyramid i trä med sommarblommor på en gräsmatta framför ett rött hus i Älvdalen",
+  position: "50% 60%",
 };
 
 export const plantorBild: Photo = {
-  pexels: 7156429,
-  alt: "Händer som tar hand om brätten med småplantor i ett växthus",
+  src: "/bilder/middagsblommor-egenodlade-plantor-alvdalen.jpg",
+  alt: "Egenodlade middagsblommor i rosa, vitt, gult och orange",
 };
 
 export const amplarBild: Photo = {
-  pexels: 38114643,
-  alt: "Ampel med blommande petunior mot en trävägg",
+  src: "/bilder/blomlada-med-lobelia-alvdalen.jpg",
+  alt: "Planterad blomlåda med rosa sommarblommor och hängande blå lobelia mot en röd husvägg",
+  position: "45% 50%",
 };
 
 export const sjalvplockBild: Photo = {
-  pexels: 37042007,
-  alt: "Ett fält med blommande rosenskäror en sommardag",
+  src: "/bilder/rosa-pioner-tradgard-alvdalen.jpg",
+  alt: "Rosa och vita pioner i full blom i trädgården",
 };
 
-export const tjanstBilder = {
-  gras: { pexels: 6728933, alt: "Gräsklippning av en gräsmatta" } as Photo,
-  hack: { pexels: 24595769, alt: "Häckklippning med häcksax i en trädgård" } as Photo,
-  plantering: { pexels: 7728625, alt: "Händer som fyller jord i ett odlingsbrätte" } as Photo,
-};
-
-// Galleriet ska fyllas med bilder från den egna trädgården.
-// Tills de finns visar det gratisbilder.
+// Galleriet. Den första bilden visas stor.
 export const galleri: Photo[] = [
-  { pexels: 29008702, alt: "Färgglada amplar i ett växthus" },
-  { pexels: 39319510, alt: "Rosa rosenskära i blom" },
-  { pexels: 39665144, alt: "Rosa dahlior bland gröna blad" },
-  { pexels: 38374536, alt: "Fuchsia i en hängande ampel" },
-  { pexels: 38524143, alt: "Rosa och vit flox i full blom" },
-  { pexels: 26939122, alt: "Rosa och vita petunior i en trädgård" },
-  { pexels: 38185865, alt: "Rosa och röda pelargoner" },
-  { pexels: 31737411, alt: "Gula solbrudar i blom" },
+  { src: "/bilder/trumpetblomma-salpiglossis-alvdalen.jpg", alt: "Närbild på en lila trumpetblomma med gula ådror" },
+  { src: "/bilder/krukor-med-sommarblommor-alvdalen.jpg", alt: "Krukor och urnor med flox, liljor och andra sommarblommor", position: "35% 50%" },
+  { src: "/bilder/trumpetblommor-i-krukor-alvdalen.jpg", alt: "Krukor fyllda med blommande trumpetblommor" },
+  { src: "/bilder/flitiga-lisa-och-lobelia-alvdalen.jpg", alt: "Rosa flitiga lisa och blå lobelia i en plantering" },
+  { src: "/bilder/trumpetblommor-i-rabatt-alvdalen.jpg", alt: "Trumpetblommor i en rabatt bland liljor", position: "55% 60%" },
 ];
+
+// Alla bilder på sidan, för sitemap och strukturerad data.
+export const allaBilder: Photo[] = [heroBild, plantorBild, amplarBild, sjalvplockBild, ...galleri];

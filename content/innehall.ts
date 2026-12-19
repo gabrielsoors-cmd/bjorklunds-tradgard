@@ -1,7 +1,7 @@
 // Texter för Älvdalens Blommor & Trädgård.
 // UTKAST: skrivna utifrån mötesanteckningarna. Ska läsas och rättas av kunden innan publicering.
 
-import { amplarBild, plantorBild, sjalvplockBild, tjanstBilder, type Photo } from "./images";
+import { amplarBild, plantorBild, sjalvplockBild } from "./images";
 
 export const hero = {
   rubrik: "Plantor, amplar och trädgårdstjänster i Älvdalen",
@@ -73,15 +73,16 @@ export const sjalvplock = {
   bild: sjalvplockBild,
 };
 
-export type Tjanst = { titel: string; text: string; bild: Photo };
+// Ikonerna väljs i app/page.tsx.
+export type Tjanst = { titel: string; text: string; ikon: "gras" | "hack" | "plantering" };
 
 export const tjanster = {
   rubrik: "Trädgårdstjänster",
   ingress: "Jag hjälper till med skötseln av trädgården och tomten. Berätta vad du behöver, så kommer vi överens om upplägg och pris.",
   lista: [
-    { titel: "Gräsmattor och grönytor", text: "Gräsklippning, trimning och löpande skötsel av gräsmattor och grönytor.", bild: tjanstBilder.gras },
-    { titel: "Häckar och buskar", text: "Klippning av häckar och beskärning av buskar och mindre träd.", bild: tjanstBilder.hack },
-    { titel: "Plantering och rabatter", text: "Jag planterar och sköter rabatter, krukor och planteringar.", bild: tjanstBilder.plantering },
+    { titel: "Gräsmattor och grönytor", text: "Gräsklippning, trimning och löpande skötsel av gräsmattor och grönytor.", ikon: "gras" },
+    { titel: "Häckar och buskar", text: "Klippning av häckar och beskärning av buskar och mindre träd.", ikon: "hack" },
+    { titel: "Plantering och rabatter", text: "Jag planterar och sköter rabatter, krukor och planteringar.", ikon: "plantering" },
   ] satisfies Tjanst[],
 };
 

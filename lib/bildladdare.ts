@@ -6,10 +6,7 @@ export default function bildladdare({ src, width }: { src: string; width: number
   const bas = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
   const w = BREDDER.find((b) => b >= width) ?? BREDDER[BREDDER.length - 1];
 
-  // Gratisbilder: src är "/bilder/genererade/pexels-123".
-  if (src.startsWith("/bilder/genererade/")) return `${bas}${src}-${w}.webp`;
-
-  // Egna bilder i /public/bilder/, t.ex. "/bilder/ampel.jpg".
+  // Bilder i /public/bilder/, t.ex. "/bilder/rosa-pioner-tradgard-alvdalen.jpg".
   const egen = src.match(/^\/bilder\/([^/]+)\.(jpe?g|png|webp)$/i);
   if (egen) return `${bas}/bilder/genererade/${egen[1]}-${w}.webp`;
 

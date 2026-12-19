@@ -1,4 +1,4 @@
-import { ArrowRight, Flower2, Scissors, Sprout, TreePine } from "lucide-react";
+import { ArrowRight, Flower2, Leaf, Scissors, Shovel, Sprout, TreeDeciduous, TreePine } from "lucide-react";
 import Link from "next/link";
 import { ContactBlock } from "@/components/ContactBlock";
 import { Gallery } from "@/components/Gallery";
@@ -18,13 +18,14 @@ import {
   tjanster,
   tradgardsaret,
 } from "@/content/innehall";
-import { galleri, heroBild } from "@/content/images";
+import { allaBilder, galleri, heroBild } from "@/content/images";
 import { mailto, site } from "@/content/site";
 import { absoluteUrl, seo } from "@/lib/seo";
 
 export const metadata = seo({ title: seoText.titel, description: seoText.beskrivning, path: "/" });
 
 const IKONER = { sprout: Sprout, flower: Flower2, scissors: Scissors, trees: TreePine } as const;
+const TJANST_IKONER = { gras: Leaf, hack: TreeDeciduous, plantering: Shovel } as const;
 
 export default function Startsida() {
   return (
@@ -38,7 +39,7 @@ export default function Startsida() {
             name: site.name,
             url: site.url,
             logo: absoluteUrl("/logo.png"),
-            image: absoluteUrl("/delning.png"),
+            image: [absoluteUrl("/delning.png"), ...allaBilder.map((b) => absoluteUrl(b.src))],
             email: site.email,
             telephone: site.phoneTel,
             address: {
@@ -59,11 +60,11 @@ export default function Startsida() {
         />
 
         {/* Hero */}
-        <section className="behallare grid grid-cols-1 items-center gap-10 pb-14 pt-10 sm:pt-14 lg:grid-cols-[1.05fr_1fr] lg:gap-16 lg:pb-20 lg:pt-16">
+        <section className="behallare grid grid-cols-1 items-center gap-8 pb-12 sm:gap-10 sm:pb-14 sm:pt-14 lg:grid-cols-[1.05fr_1fr] lg:gap-16 lg:pb-20 lg:pt-16">
           <div className="animate-in">
-            <h1 className="text-[2.5rem] sm:text-6xl lg:text-[3.5rem]">{hero.rubrik}</h1>
-            <p className="ingress mt-6 max-w-xl">{hero.ingress}</p>
-            <div className="mt-9 flex flex-col gap-3 sm:flex-row">
+            <h1 className="text-[2.125rem] leading-[1.08] sm:text-6xl sm:leading-[1.12] lg:text-[3.5rem]">{hero.rubrik}</h1>
+            <p className="ingress mt-4 max-w-xl sm:mt-6">{hero.ingress}</p>
+            <div className="mt-7 flex flex-col gap-3 sm:mt-9 sm:flex-row">
               <a href={mailto("Fråga till Älvdalens Blommor & Trädgård")} className="knapp">
                 Kontakta mig
               </a>
@@ -72,8 +73,9 @@ export default function Startsida() {
               </Link>
             </div>
           </div>
-          <div className="relative">
-            <div className="relative aspect-[4/3] w-full overflow-hidden rounded-stor bg-meadow lg:aspect-[4/5]">
+          {/* På mobilen ligger bilden först och går kant i kant. */}
+          <div className="animate-in relative order-first -mx-5 sm:mx-0 lg:order-none">
+            <div className="relative aspect-[5/4] w-full overflow-hidden bg-meadow sm:aspect-[4/3] sm:rounded-stor lg:aspect-[4/5]">
               <Photo photo={heroBild} preload sizes="(min-width: 1024px) 50vw, 100vw" />
             </div>
             <div className="absolute -bottom-6 left-5 hidden rounded-kort bg-paper p-2 shadow-[0_14px_40px_-18px_rgba(29,42,32,0.5)] sm:block lg:-left-8 lg:bottom-10">
@@ -87,24 +89,24 @@ export default function Startsida() {
           <h2 id="erbjudande-rubrik" className="sr-only">
             Det här erbjuder jag
           </h2>
-          <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          <ul className="grid grid-cols-2 gap-3 lg:grid-cols-4">
             {erbjudanden.map((e) => {
               const Ikon = IKONER[e.ikon];
               return (
                 <li key={e.href}>
                   <Link
                     href={`/${e.href}`}
-                    className="group flex h-full items-start gap-4 rounded-kort bg-meadow p-5 transition-colors hover:bg-moss-soft"
+                    className="group flex h-full flex-col items-start gap-3 rounded-kort bg-meadow p-4 transition-colors hover:bg-moss-soft sm:flex-row sm:gap-4 sm:p-5"
                   >
-                    <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-paper text-moss">
+                    <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-paper text-moss sm:size-11">
                       <Ikon className="size-5" aria-hidden="true" />
                     </span>
                     <span>
-                      <span className="flex items-center gap-1.5 font-semibold text-ink">
+                      <span className="flex items-center gap-1.5 font-semibold leading-snug text-ink">
                         {e.titel}
-                        <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+                        <ArrowRight className="hidden size-4 shrink-0 transition-transform group-hover:translate-x-0.5 sm:block" aria-hidden="true" />
                       </span>
-                      <span className="mt-1 block text-[0.9375rem] leading-snug">{e.text}</span>
+                      <span className="mt-1 block text-sm leading-snug sm:text-[0.9375rem]">{e.text}</span>
                     </span>
                   </Link>
                 </li>
@@ -175,12 +177,14 @@ export default function Startsida() {
               <p className="mt-6 max-w-xl text-lg leading-relaxed">{amplar.ingress}</p>
               <ol className="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-3 lg:grid-cols-1">
                 {amplar.steg.map((s, i) => (
-                  <li key={s.titel} className="rounded-kort bg-paper p-5">
-                    <span className="flex size-8 items-center justify-center rounded-full bg-gold-soft text-sm font-semibold text-gold">
+                  <li key={s.titel} className="flex items-start gap-4 rounded-kort bg-paper p-4 sm:block sm:p-5 lg:flex">
+                    <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-gold-soft text-sm font-semibold text-gold">
                       {i + 1}
                     </span>
-                    <h3 className="mt-3 text-lg">{s.titel}</h3>
-                    <p className="mt-1 text-[0.9375rem] leading-snug">{s.text}</p>
+                    <div>
+                      <h3 className="text-lg sm:mt-3 lg:mt-0">{s.titel}</h3>
+                      <p className="mt-1 text-[0.9375rem] leading-snug">{s.text}</p>
+                    </div>
                   </li>
                 ))}
               </ol>
@@ -223,18 +227,21 @@ export default function Startsida() {
               </h2>
               <p className="max-w-md text-lg leading-relaxed">{tjanster.ingress}</p>
             </div>
-            <ul className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-3">
-              {tjanster.lista.map((t) => (
-                <li key={t.titel} className="overflow-hidden rounded-kort bg-paper">
-                  <div className="relative aspect-[4/3] w-full bg-meadow">
-                    <Photo photo={t.bild} sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw" />
-                  </div>
-                  <div className="p-5">
-                    <h3 className="text-lg">{t.titel}</h3>
-                    <p className="mt-1.5 text-[0.9375rem] leading-relaxed">{t.text}</p>
-                  </div>
-                </li>
-              ))}
+            <ul className="mt-8 grid grid-cols-1 gap-3 sm:mt-10 sm:grid-cols-3 sm:gap-5">
+              {tjanster.lista.map((t) => {
+                const Ikon = TJANST_IKONER[t.ikon];
+                return (
+                  <li key={t.titel} className="flex items-start gap-4 rounded-kort bg-paper p-5 sm:flex-col sm:p-6">
+                    <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-moss-soft text-moss sm:size-12">
+                      <Ikon className="size-5 sm:size-6" aria-hidden="true" />
+                    </span>
+                    <div>
+                      <h3 className="text-lg">{t.titel}</h3>
+                      <p className="mt-1.5 text-[0.9375rem] leading-relaxed">{t.text}</p>
+                    </div>
+                  </li>
+                );
+              })}
             </ul>
             <a href={mailto("Trädgårdstjänst")} className="knapp mt-10">
               Berätta vad du behöver hjälp med
@@ -251,7 +258,7 @@ export default function Startsida() {
             <p className="max-w-sm sm:text-right">{galleriText.text}</p>
           </div>
           <div className="mt-10">
-            <Gallery photos={galleri} />
+            <Gallery photos={galleri} variant="utvald" />
           </div>
         </section>
 

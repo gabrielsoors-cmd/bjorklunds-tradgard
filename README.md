@@ -13,7 +13,7 @@ Byggd med Next.js 16 (App Router) och Tailwind CSS 4 som en statisk sajt. Public
 
 ## Bilder
 
-Bilderna hämtas och skalas om vid varje bygge av `scripts/bilder.mjs` (körs automatiskt före `next build`). Gratisbilderna från Pexels och egna bilder i `public/bilder/` blir WebP i tre bredder i `public/bilder/genererade/`, och `lib/bildladdare.ts` väljer rätt storlek. Besökarens webbläsare hämtar alltså bara filer från den egna domänen.
+Alla bilder är Anders egna, från trädgården och odlingen. De ligger i `public/bilder/` med beskrivande svenska filnamn (utan å/ä/ö), och skalas om vid varje bygge av `scripts/bilder.mjs` (körs automatiskt före `next build`) till WebP i tre bredder i `public/bilder/genererade/`. Filnamnet följer med, och `lib/bildladdare.ts` väljer rätt storlek. Bilderna finns också i sitemapen och i den strukturerade datan, så att de kan dyka upp i Googles bildsök. Ta bort kamerauppgifter och GPS-position ur nya bilder innan de läggs in.
 
 ## Ändra innehåll
 
@@ -23,7 +23,7 @@ Bilderna hämtas och skalas om vid varje bygge av `scripts/bilder.mjs` (körs au
 | `content/innehall.ts` | Alla texter, trädgårdsåret, ampelstegen och tjänsterna |
 | `content/images.ts` | Alla bilder, inklusive galleriet |
 
-**Bilder:** tills kunden har egna bilder används gratisbilder från Pexels. Lägg en egen bild i `public/bilder/` och byt posten i `content/images.ts` till `{ src: "/bilder/filnamn.jpg", alt: "..." }`. Galleriet (`galleri`) ska fyllas med bilder från den egna trädgården.
+**Bilder:** lägg en ny bild i `public/bilder/` och byt posten i `content/images.ts` till `{ src: "/bilder/filnamn.jpg", alt: "..." }`. `position` styr vilken del som syns när bilden beskärs. Galleriet (`galleri`) visar den första bilden stor och passar fem bilder.
 
 **Självplock och säsong:** när datum för självplock är klart, skriv in det i `sjalvplock` i `content/innehall.ts`.
 
@@ -54,4 +54,3 @@ Väntar på kunden:
 - Rättning av alla texter (de är utkast)
 - Bekräfta att adressen Pellvägen 6 är där man hämtar plantor och lämnar in amplar
 - När amplar kan lämnas in, och priser
-- Egna bilder till galleriet

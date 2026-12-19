@@ -33,6 +33,7 @@ export function Photo({ photo, sizes, className = "", preload = false, fit = "co
       sizes={sizes}
       preload={preload}
       onError={() => setFailed(true)}
+      style={fit === "cover" && photo.position ? { objectPosition: photo.position } : undefined}
       className={`${fit === "cover" ? "object-cover" : "object-contain"} ${className}`}
     />
   );
